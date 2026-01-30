@@ -13,7 +13,7 @@ This repository implements the pipeline described in the scECLIPSE paper for rob
 ```
 .
 ├── robust_cell_similarity_pipeline.py     # Similarity + fusion + pair mining + validation + plots
-├── contrastive_vae.py                       # VAE (MSE or BCEWithLogits) + contrastive training
+├── contrastive_vae_from_pairs.py                       # VAE (MSE or BCEWithLogits) + contrastive training
 └── README.md
 ```
 
@@ -117,12 +117,12 @@ This script supports:
 
 ### VAE without contrastive learning
 ```bash
-python contrastive_vae.py   --data_type SNV   --feature_type SNV   --experiment snv_5000   --rep rep1   --recon_loss bce
+python contrastive_vae_from_pairs.py   --data_type SNV   --feature_type SNV   --experiment snv_5000   --rep rep1   --recon_loss bce
 ```
 
 ### VAE with contrastive learning (loads similarity + mined thresholds)
 ```bash
-python contrastive_vae.py   --data_type SNV   --feature_type SNV   --experiment snv_5000   --rep rep1   --use_contrastive   --recon_loss bce
+python contrastive_vae_from_pairs.py   --data_type SNV   --feature_type SNV   --experiment snv_5000   --rep rep1   --use_contrastive   --recon_loss bce
 ```
 
 ### Common options
@@ -173,11 +173,11 @@ This repo supports the following diagnostics (aligned with the paper):
 2. Train VAE:
    - SNV (Bernoulli):
      ```bash
-     python contrastive_vae.py --data_type SNV --feature_type SNV --recon_loss bce --use_contrastive
+     python contrastive_vae_from_pairs.py --data_type SNV --feature_type SNV --recon_loss bce --use_contrastive
      ```
    - CNA (continuous):
      ```bash
-     python contrastive_vae.py --data_type CNA --feature_type CNA --recon_loss mse --use_contrastive
+     python contrastive_vae_from_pairs.py --data_type CNA --feature_type CNA --recon_loss mse --use_contrastive
      ```
 
 3. Use the saved latents and clustering outputs for downstream analysis and figures.
